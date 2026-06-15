@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JS Quiz — Test Your Knowledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+<div class="quiz-wrapper">
+ 
+  <!-- Header -->
+  <div class="quiz-header">
+    <div class="badge">JavaScript Quiz</div>
+    <div class="score-display">Score: <span id="live-score">0</span></div>
+  </div>
+ 
+  <!-- Progress -->
+  <div class="progress-row">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">1 / 10</div>
+  </div>
+ 
+  <!-- Card -->
+  <div class="card" id="quiz-card">
+ 
+    <!-- Quiz Screen -->
+    <div id="quiz-screen">
+      <!-- Timer -->
+      <div class="timer-row">
+        <div class="timer-arc-wrap">
+          <svg viewBox="0 0 44 44">
+            <circle class="timer-track" cx="22" cy="22" r="18"/>
+            <circle class="timer-ring" id="timer-ring" cx="22" cy="22" r="18"/>
+          </svg>
+          <div class="timer-num" id="timer-num">30</div>
+        </div>
+        <span class="timer-label">seconds remaining</span>
+      </div>
+ 
+      <div class="question-text" id="question-text">Loading...</div>
+ 
+      <div class="options" id="options"></div>
+    </div>
+ 
+    <!-- Result Screen -->
+    <div id="result-screen" class="result-screen hidden">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <div class="result-title" id="result-title">Excellent!</div>
+      <div class="result-sub" id="result-sub">You nailed it. Sharp mind!</div>
+ 
+      <div class="result-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-score">0</div>
+          <div class="stat-label">Score</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-pct">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val green" id="stat-correct">0</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val red" id="stat-wrong">0</div>
+          <div class="stat-label">Wrong</div>
+        </div>
+      </div>
+ 
+      <button class="restart-btn" onclick="restartQuiz()">↺ Restart Quiz</button>
+    </div>
+ 
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
